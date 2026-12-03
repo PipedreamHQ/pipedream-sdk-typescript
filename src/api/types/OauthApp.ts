@@ -35,6 +35,8 @@ export interface OauthApp {
     scopeProfiles: Pipedream.AppScopeProfilesItem[];
     /** ID of the app's Pipedream official OAuth client, or null if the app doesn't use OAuth or has no official client. Useful for retrieving the OAuth client's `client_id` and redirect URI with the Retrieve OAuth client endpoint. */
     oauthAppId?: string;
+    /** The app's Workday-official OAuth client, with its scopes. Only present for Workday orgs; absent for all other orgs. Absent when the app has no enabled Workday-official client. */
+    workdayOfficialOauthApp?: Pipedream.AppWorkdayOfficialOauthApp;
     /** The OAuth scopes requested when an account connects through this OAuth client, or, on an app, through the app's Pipedream official OAuth client and no `oauth_scope_profile`. `null` when the app doesn't use OAuth or has no official client. Absent when the app is embedded in another resource, such as an account. */
     scopes?: string[];
     /** A second list of scopes requested alongside `scopes`. The connection does not require the user to grant them. `scope_labels` names both lists. `null` when there are none, or when the app doesn't use OAuth or has no official client. Absent when the app is embedded in another resource, such as an account. */

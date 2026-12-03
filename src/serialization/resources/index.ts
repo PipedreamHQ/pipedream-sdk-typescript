@@ -11,6 +11,8 @@ export * as components from "./components/index.js";
 export * from "./components/types/index.js";
 export * from "./deployedTriggers/client/requests/index.js";
 export * as deployedTriggers from "./deployedTriggers/index.js";
+export * from "./eventWebhooks/client/requests/index.js";
+export * as eventWebhooks from "./eventWebhooks/index.js";
 export * from "./oauthApps/client/requests/index.js";
 export * as oauthApps from "./oauthApps/index.js";
 export * from "./oauthTokens/client/requests/index.js";
