@@ -191,6 +191,38 @@ describe("TriggersClient", () => {
             .post("/v1/connect/project_id/triggers/deploy")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.triggers.deploy({
+                id: "id",
+                externalUserId: "external_user_id",
+            });
+        }).rejects.toThrow(Pipedream.BadRequestError);
+    });
+
+    test("deploy (3)", async () => {
+        const server = mockServerPool.createServer();
+        mockOAuth(server);
+
+        const client = new PipedreamClient({
+            maxRetries: 0,
+            projectId: "project_id",
+            clientId: "client_id",
+            clientSecret: "test_client_secret",
+            projectEnvironment: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { id: "id", external_user_id: "external_user_id" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/v1/connect/project_id/triggers/deploy")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(429)
             .jsonBody(rawResponseBody)
             .build();
