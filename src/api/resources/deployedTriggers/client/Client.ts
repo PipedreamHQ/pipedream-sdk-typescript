@@ -238,6 +238,7 @@ export class DeployedTriggersClient {
      * @param {Pipedream.UpdateTriggerOpts} request
      * @param {DeployedTriggersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Pipedream.BadRequestError}
      * @throws {@link Pipedream.TooManyRequestsError}
      *
      * @example
@@ -312,6 +313,8 @@ export class DeployedTriggersClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Pipedream.BadRequestError(_response.error.body, _response.rawResponse);
                 case 429:
                     throw new Pipedream.TooManyRequestsError(_response.error.body, _response.rawResponse);
                 default:
