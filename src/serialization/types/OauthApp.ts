@@ -6,6 +6,7 @@ import type * as serializers from "../index.js";
 import { AppAuthType } from "./AppAuthType.js";
 import { AppScopeLabels } from "./AppScopeLabels.js";
 import { AppScopeProfilesItem } from "./AppScopeProfilesItem.js";
+import { AppWorkdayOfficialOauthApp } from "./AppWorkdayOfficialOauthApp.js";
 
 export const OauthApp: core.serialization.ObjectSchema<serializers.OauthApp.Raw, Pipedream.OauthApp> =
     core.serialization.object({
@@ -25,6 +26,10 @@ export const OauthApp: core.serialization.ObjectSchema<serializers.OauthApp.Raw,
         featuredWeight: core.serialization.property("featured_weight", core.serialization.number().optional()),
         scopeProfiles: core.serialization.property("scope_profiles", core.serialization.list(AppScopeProfilesItem)),
         oauthAppId: core.serialization.property("oauth_app_id", core.serialization.string().optional()),
+        workdayOfficialOauthApp: core.serialization.property(
+            "workday_official_oauth_app",
+            AppWorkdayOfficialOauthApp.optional(),
+        ),
         scopes: core.serialization.list(core.serialization.string()).optional(),
         additionalScopes: core.serialization.property(
             "additional_scopes",
@@ -51,6 +56,7 @@ export declare namespace OauthApp {
         featured_weight?: number | null;
         scope_profiles: AppScopeProfilesItem.Raw[];
         oauth_app_id?: string | null;
+        workday_official_oauth_app?: AppWorkdayOfficialOauthApp.Raw | null;
         scopes?: string[] | null;
         additional_scopes?: string[] | null;
         scope_labels?: AppScopeLabels.Raw | null;

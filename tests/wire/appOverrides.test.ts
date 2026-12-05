@@ -179,6 +179,11 @@ describe("AppOverridesClient", () => {
                 featured_weight: 1.1,
                 scope_profiles: [{ name: "read_only", scopes: ["scopes"] }],
                 oauth_app_id: "oauth_app_id",
+                workday_official_oauth_app: {
+                    oauth_app_id: "oauth_app_id",
+                    scopes: ["scopes"],
+                    additional_scopes: ["additional_scopes"],
+                },
                 scopes: ["scopes"],
                 additional_scopes: ["additional_scopes"],
                 scope_labels: { scopes: "scopes", additional_scopes: "additional_scopes" },
@@ -223,6 +228,11 @@ describe("AppOverridesClient", () => {
                     },
                 ],
                 oauthAppId: "oauth_app_id",
+                workdayOfficialOauthApp: {
+                    oauthAppId: "oauth_app_id",
+                    scopes: ["scopes"],
+                    additionalScopes: ["additional_scopes"],
+                },
                 scopes: ["scopes"],
                 additionalScopes: ["additional_scopes"],
                 scopeLabels: {
@@ -332,6 +342,11 @@ describe("AppOverridesClient", () => {
                 featured_weight: 1.1,
                 scope_profiles: [{ name: "read_only", scopes: ["scopes"] }],
                 oauth_app_id: "oauth_app_id",
+                workday_official_oauth_app: {
+                    oauth_app_id: "oauth_app_id",
+                    scopes: ["scopes"],
+                    additional_scopes: ["additional_scopes"],
+                },
                 scopes: ["scopes"],
                 additional_scopes: ["additional_scopes"],
                 scope_labels: { scopes: "scopes", additional_scopes: "additional_scopes" },
@@ -372,6 +387,11 @@ describe("AppOverridesClient", () => {
                     },
                 ],
                 oauthAppId: "oauth_app_id",
+                workdayOfficialOauthApp: {
+                    oauthAppId: "oauth_app_id",
+                    scopes: ["scopes"],
+                    additionalScopes: ["additional_scopes"],
+                },
                 scopes: ["scopes"],
                 additionalScopes: ["additional_scopes"],
                 scopeLabels: {
@@ -445,6 +465,11 @@ describe("AppOverridesClient", () => {
                 featured_weight: 1.1,
                 scope_profiles: [{ name: "read_only", scopes: ["scopes"] }],
                 oauth_app_id: "oauth_app_id",
+                workday_official_oauth_app: {
+                    oauth_app_id: "oauth_app_id",
+                    scopes: ["scopes"],
+                    additional_scopes: ["additional_scopes"],
+                },
                 scopes: ["scopes"],
                 additional_scopes: ["additional_scopes"],
                 scope_labels: { scopes: "scopes", additional_scopes: "additional_scopes" },
@@ -486,6 +511,11 @@ describe("AppOverridesClient", () => {
                     },
                 ],
                 oauthAppId: "oauth_app_id",
+                workdayOfficialOauthApp: {
+                    oauthAppId: "oauth_app_id",
+                    scopes: ["scopes"],
+                    additionalScopes: ["additional_scopes"],
+                },
                 scopes: ["scopes"],
                 additionalScopes: ["additional_scopes"],
                 scopeLabels: {
